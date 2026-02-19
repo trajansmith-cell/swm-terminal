@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smith Wealth Management | AI Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=JetBrains+Mono:wght@300;400;500;700&family=Barlow+Condensed:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#060810; --bg2:#0a0f1c; --bg3:#0f1628; --bg4:#141e30;
+  --gold:#c8a243; --gold2:#e6c76e; --gold3:#f0d890;
+  --gg:rgba(200,162,67,.13); --glow:rgba(200,162,67,.22);
+  --cream:#f4e8d5; --ash:#7a8fa8; --dim:#3d5068;
+  --green:#2dba78; --greenf:rgba(45,186,120,.13);
+  --red:#e84848; --redf:rgba(232,72,72,.12);
+  --blue:#4a9eff; --amber:#e8a020;
+  --border:rgba(200,162,67,.17); --border2:rgba(122,143,168,.09);
+  --text:#d5e6f5; --textd:rgba(213,230,245,.45); --textdd:rgba(213,230,245,.2);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 90% 40% at 50% -5%,rgba(200,162,67,.07) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 60% at 5% 50%,rgba(200,162,67,.035) 0%,transparent 50%),
+             radial-gradient(ellipse 40% 40% at 95% 80%,rgba(74,158,255,.03) 0%,transparent 50%)}
+body::after{content:'';position:fixed;inset:0;z-index:900;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 4px)}
+.gbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.022;
+  background-image:linear-gradient(rgba(200,162,67,1) 1px,transparent 1px),linear-gradient(90deg,rgba(200,162,67,1) 1px,transparent 1px);
+  background-size:52px 52px}
+.w{max-width:1400px;margin:0 auto;padding:15px;position:relative;z-index:1}
+
+/* ── SETUP SCREEN ── */
+#setup{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:24px}
+.setup-emblem{width:64px;height:64px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 0 40px var(--glow);font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--gold2);letter-spacing:2px;animation:gp 3s ease-in-out infinite}
+@keyframes gp{0%,100%{box-shadow:0 0 30px var(--glow)}50%{box-shadow:0 0 70px rgba(200,162,67,.5)}}
+.setup-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;letter-spacing:6px;color:var(--gold2);margin-bottom:4px}
+.setup-tag{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:4px;margin-bottom:36px}
+.setup-box{width:100%;max-width:520px;background:linear-gradient(160deg,var(--bg2),var(--bg3));border:1px solid var(--border);padding:32px;position:relative}
+.setup-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+.setup-h{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--cream);margin-bottom:8px}
+.setup-p{font-size:12px;color:var(--textd);line-height:1.8;margin-bottom:22px}
+.setup-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:12px;border:1px solid var(--border2);background:rgba(0,0,0,.25)}
+.step-n{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gg);min-width:22px;line-height:1}
+.step-n.active{color:rgba(200,162,67,.5)}
+.step-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px}
+.step-desc{font-size:10.5px;color:var(--textd);line-height:1.6}
+.step-desc a{color:var(--gold);text-decoration:none}
+.step-desc a:hover{text-decoration:underline}
+.step-desc code{font-family:'JetBrains Mono',monospace;background:rgba(200,162,67,.1);padding:1px 5px;border:1px solid var(--border2);font-size:9.5px;color:var(--gold2)}
+.inp-row{display:flex;gap:8px;margin-bottom:10px}
+.key-inp{flex:1;background:rgba(0,0,0,.5);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;padding:10px 14px;outline:none;caret-color:var(--gold);transition:border-color .2s}
+.key-inp:focus{border-color:rgba(200,162,67,.45)}
+.key-inp::placeholder{color:var(--textdd)}
+.connect-btn{background:linear-gradient(135deg,var(--gg),rgba(200,162,67,.1));border:1px solid var(--border);color:var(--gold2);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;padding:10px 18px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.connect-btn:hover{background:rgba(200,162,67,.22);box-shadow:0 0 20px var(--glow)}
+.setup-note{font-size:10.5px;color:var(--dim);line-height:1.7;padding:10px;border:1px solid var(--border2);background:rgba(74,158,255,.04)}
+.setup-note span{color:var(--blue)}
+.setup-err{color:var(--red);font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:6px;min-height:16px}
+
+/* ── BOOT ── */
+#boot{position:fixed;inset:0;z-index:9000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity .8s ease}
+.boot-logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;letter-spacing:6px;color:var(--gold2);margin-bottom:4px;text-shadow:0 0 30px var(--glow)}
+.boot-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:4px;margin-bottom:36px}
+.boot-log{width:480px;max-width:90vw;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:2;color:var(--textd)}
+.bline{opacity:0;transform:translateX(-6px);transition:all .3s ease}
+.bline.show{opacity:1;transform:translateX(0)}
+.bline.g{color:var(--green)}.bline.a{color:var(--gold)}.bline.b{color:var(--blue)}.bline.r{color:var(--red)}
+.boot-bar{width:480px;max-width:90vw;height:2px;background:rgba(255,255,255,.05);margin-top:18px;overflow:hidden}
+.boot-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold3));width:0;transition:width .4s ease;box-shadow:0 0 6px var(--glow)}
+
+/* ── HEADER ── */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;
+  background:linear-gradient(135deg,rgba(10,15,28,.98),rgba(15,22,40,.96));
+  border:1px solid var(--border);position:relative;overflow:hidden;margin-bottom:0}
+.hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold3),var(--gold),transparent)}
+.hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,162,67,.35),transparent)}
+.brand{display:flex;align-items:center;gap:14px}
+.bmark{width:40px;height:40px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px var(--glow);font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;color:var(--gold2);letter-spacing:1px}
+.bname{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;letter-spacing:2px;color:var(--gold2);line-height:1}
+.bsub{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--dim);letter-spacing:3px;margin-top:3px}
+.hdr-mid{display:flex;gap:6px}
+.hm{display:flex;flex-direction:column;align-items:center;padding:5px 12px;border:1px solid var(--border2);background:rgba(0,0,0,.3);cursor:pointer;transition:border-color .2s;min-width:72px}
+.hm:hover{border-color:var(--border)}
+.hm-k{font-size:8px;color:var(--dim);letter-spacing:2px}
+.hm-v{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);transition:color .4s}
+.hm-v.fg{animation:fg .7s ease}
+.hm-v.fr{animation:fr .7s ease}
+@keyframes fg{30%{color:var(--green)}}
+@keyframes fr{30%{color:var(--red)}}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;padding:4px 10px;border:1px solid}
+.pill.live{color:var(--green);border-color:rgba(45,186,120,.35);background:var(--greenf)}
+.pill.conn{color:var(--amber);border-color:rgba(232,160,32,.35);background:rgba(232,160,32,.08)}
+.pill.disc{color:var(--red);border-color:rgba(232,72,72,.35);background:var(--redf)}
+.pill.ai{color:var(--blue);border-color:rgba(74,158,255,.35);background:rgba(74,158,255,.07)}
+.hclock{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ash);letter-spacing:2px;min-width:70px;text-align:right}
+
+/* ── TICKER ── */
+.tkband{background:rgba(3,5,10,.98);border:1px solid var(--border);border-top:none;overflow:hidden;position:relative;margin-bottom:12px}
+.tkband::before,.tkband::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.tkband::before{left:0;background:linear-gradient(90deg,rgba(3,5,10,1),transparent)}
+.tkband::after{right:0;background:linear-gradient(-90deg,rgba(3,5,10,1),transparent)}
+.tktrack{display:flex;padding:6px 0;white-space:nowrap;animation:tkanim 70s linear infinite}
+@keyframes tkanim{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tki{display:inline-flex;align-items:center;gap:7px;padding:0 20px;border-right:1px solid var(--border2);font-family:'JetBrains Mono',monospace;font-size:10.5px}
+.tksym{color:var(--ash);letter-spacing:1px}
+.tkpx{color:var(--text);transition:color .5s}
+.tkch{font-size:9px}
+.tkch.u{color:var(--green)}.tkch.d{color:var(--red)}
+.tkdot{width:4px;height:4px;border-radius:50%;background:var(--green);box-shadow:0 0 4px var(--green);opacity:0;transition:opacity .5s;animation:dp2 2s ease-in-out infinite}
+.tkdot.on{opacity:1}
+@keyframes dp2{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── ALERT ── */
+.alert-bar{background:rgba(5,6,9,.95);border:1px solid var(--border2);padding:7px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;min-height:32px}
+.alert-lbl{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:3px;color:var(--gold);white-space:nowrap;border-right:1px solid var(--border2);padding-right:12px;flex-shrink:0}
+.alert-msg{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--textd);animation:ain .5s ease}
+@keyframes ain{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:270px 1fr 300px;gap:10px;margin-bottom:10px}
+.panel{background:linear-gradient(160deg,var(--bg2),var(--bg3));border:1px solid var(--border2);position:relative;overflow:hidden;transition:border-color .3s}
+.panel:hover{border-color:rgba(200,162,67,.22)}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,162,67,.3),transparent);opacity:0;transition:opacity .3s}
+.panel:hover::before{opacity:1}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:11px 14px 9px;border-bottom:1px solid var(--border2)}
+.ptitle{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;color:var(--gold2);letter-spacing:.5px}
+.pbadge{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--dim);letter-spacing:2px}
+
+/* LEFT */
+.left{display:flex;flex-direction:column;gap:10px}
+.wl-row{display:flex;align-items:center;gap:7px;padding:8px 14px;border-bottom:1px solid rgba(122,143,168,.06);cursor:pointer;transition:background .12s}
+.wl-row:hover{background:var(--gg)}
+.wl-row:last-child{border-bottom:none}
+.wl-sym{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--text);min-width:42px}
+.wl-bar-w{flex:1;height:2px;background:rgba(255,255,255,.04);overflow:hidden}
+.wl-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.wl-bar.g{background:linear-gradient(90deg,#1a9050,var(--green))}
+.wl-bar.r{background:linear-gradient(90deg,#902020,var(--red))}
+.wl-px{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text);min-width:72px;text-align:right;transition:color .4s}
+.wl-chg{font-family:'JetBrains Mono',monospace;font-size:9px;min-width:46px;text-align:right}
+.wl-chg.u{color:var(--green)}.wl-chg.d{color:var(--red)}
+
+.rk-row{display:flex;align-items:center;gap:7px;padding:7px 14px;border-bottom:1px solid rgba(122,143,168,.05);cursor:pointer;transition:background .12s}
+.rk-row:hover{background:var(--gg)}
+.rk-row:hover .whybtn{opacity:1}
+.rk-row:last-child{border-bottom:none}
+.rk-n{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:rgba(200,162,67,.2);min-width:17px}
+.rk-n.g1{color:var(--gold2)}.rk-n.g2{color:#b0b8c4}.rk-n.g3{color:#9a7040}
+.rk-sym{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;color:var(--text);min-width:38px}
+.rk-px{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--textd);min-width:54px;text-align:right}
+.rk-bar-w{flex:1;height:2px;background:rgba(255,255,255,.04);overflow:hidden}
+.rk-bar{height:100%}
+.rk-bar.g{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.rk-bar.a{background:linear-gradient(90deg,#a07840,#e8a840)}
+.rk-bar.r{background:linear-gradient(90deg,#902020,var(--red))}
+.rk-sc{font-family:'JetBrains Mono',monospace;font-size:9px;min-width:22px;text-align:right}
+.rk-sig{font-family:'JetBrains Mono',monospace;font-size:7.5px;padding:2px 5px;border:1px solid;min-width:36px;text-align:center;letter-spacing:1px}
+.rk-sig.buy{color:var(--green);border-color:rgba(45,186,120,.3)}
+.rk-sig.hold{color:var(--amber);border-color:rgba(232,160,32,.3)}
+.rk-sig.short{color:var(--red);border-color:rgba(232,72,72,.3)}
+.whybtn{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:1px;padding:2px 7px;border:1px solid rgba(74,158,255,.3);color:var(--blue);background:rgba(74,158,255,.06);cursor:pointer;opacity:0;transition:all .2s;white-space:nowrap}
+.whybtn:hover{background:rgba(74,158,255,.15)}
+
+/* CENTER */
+.center{display:flex;flex-direction:column;gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:linear-gradient(160deg,var(--bg2),var(--bg3));border:1px solid var(--border2);padding:12px;cursor:pointer;transition:all .2s}
+.tile:hover{border-color:var(--border);transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.tile-sym{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--ash);letter-spacing:2px;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.ldot{width:4px;height:4px;border-radius:50%;background:var(--green);animation:dp2 2s ease-in-out infinite}
+.tile-px{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--cream);margin-bottom:3px;transition:color .4s;line-height:1}
+.tile-ch{font-family:'JetBrains Mono',monospace;font-size:9px}
+.tile-ch.u{color:var(--green)}.tile-ch.d{color:var(--red)}
+
+.console-wrap{background:linear-gradient(160deg,var(--bg2),var(--bg3));border:1px solid var(--border2);flex:1;display:flex;flex-direction:column}
+.con-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 15px 9px;border-bottom:1px solid var(--border2)}
+.con-title{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;color:var(--gold2)}
+.con-meta{display:flex;gap:8px;align-items:center}
+.con-out{font-family:'JetBrains Mono',monospace;font-size:10.5px;line-height:1.9;color:var(--textd);padding:13px 15px;flex:1;min-height:240px;max-height:320px;overflow-y:auto;background:rgba(0,0,0,.35)}
+.con-out .g{color:var(--green)}.con-out .a{color:var(--gold)}.con-out .b{color:var(--blue)}.con-out .r{color:var(--red)}.con-out .p{color:#c084fc}
+.aiblk{margin-top:8px;padding:12px 13px;background:rgba(200,162,67,.04);border:1px solid rgba(200,162,67,.1);font-size:10.5px;line-height:1.8;color:var(--text);white-space:pre-wrap}
+.in-row{display:flex;align-items:center;gap:9px;padding:9px 15px;border-top:1px solid var(--border2);background:rgba(0,0,0,.3)}
+.prmpt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);white-space:nowrap}
+.cmdin{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;caret-color:var(--gold)}
+.cmdin::placeholder{color:var(--textdd)}
+.runbtn{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;padding:7px 14px;background:var(--gg);border:1px solid var(--border);color:var(--gold2);cursor:pointer;transition:all .2s;white-space:nowrap}
+.runbtn:hover:not(:disabled){background:rgba(200,162,67,.22);box-shadow:0 0 16px var(--glow)}
+.runbtn:disabled{opacity:.3;cursor:not-allowed}
+.qrow{display:flex;flex-wrap:wrap;gap:5px;padding:9px 15px;border-top:1px solid var(--border2);background:rgba(0,0,0,.15)}
+.qbtn{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;padding:4px 10px;border:1px solid var(--border2);background:rgba(122,143,168,.04);color:var(--ash);cursor:pointer;transition:all .2s}
+.qbtn:hover{border-color:var(--border);background:var(--gg);color:var(--gold)}
+
+/* RIGHT */
+.right{display:flex;flex-direction:column;gap:10px}
+.sigcard{background:linear-gradient(160deg,var(--bg2),var(--bg3));border:1px solid var(--border);padding:15px;cursor:pointer;position:relative;transition:all .2s}
+.sigcard:hover{border-color:rgba(200,162,67,.4);box-shadow:0 4px 24px rgba(0,0,0,.5)}
+.sigcard::before{content:'CLICK → LIVE AI REPORT';position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--gold);background:var(--bg3);padding:0 8px;border:1px solid var(--border);white-space:nowrap}
+.sc-tk{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--cream);display:flex;align-items:baseline;gap:10px;margin-bottom:11px}
+.sc-lp{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:400;color:var(--green);transition:color .4s}
+.sc-r{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(122,143,168,.06);font-size:10.5px}
+.sc-r:last-child{border-bottom:none}
+.sc-k{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--textd)}
+.sc-v{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text)}
+.sc-v.g{color:var(--green)}.sc-v.r{color:var(--red)}.sc-v.a{color:var(--amber)}
+.sc-v.buy{color:var(--green);font-weight:700;font-size:11px;padding:2px 7px;border:1px solid rgba(45,186,120,.35);background:var(--greenf)}
+.conf{margin-top:11px}
+.conf-top{display:flex;justify-content:space-between;font-size:8.5px;color:var(--textd);margin-bottom:5px}
+.conf-top span:last-child{color:var(--gold2);font-family:'JetBrains Mono',monospace}
+.conf-track{height:3px;background:rgba(255,255,255,.06);overflow:hidden}
+.conf-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold3));box-shadow:0 0 8px var(--glow);width:0;animation:cf 2.5s ease forwards .8s}
+@keyframes cf{from{width:0}to{width:78%}}
+
+.cap-row{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;border-bottom:1px solid rgba(122,143,168,.05);cursor:pointer;transition:background .12s}
+.cap-row:hover{background:var(--gg)}
+.cap-row:last-child{border-bottom:none}
+.cap-n{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:rgba(200,162,67,.22);min-width:17px;padding-top:1px;transition:color .2s}
+.cap-row:hover .cap-n{color:rgba(200,162,67,.5)}
+.cap-t{font-size:11px;font-weight:500;color:var(--text);margin-bottom:2px}
+.cap-d{font-size:9px;color:var(--textd);line-height:1.5}
+.cap-go{font-size:10px;color:var(--gold);opacity:0;transition:opacity .15s;margin-top:2px;flex-shrink:0}
+.cap-row:hover .cap-go{opacity:1}
+
+/* BOTTOM */
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.cmd-tbl{width:100%;border-collapse:collapse}
+.cmd-tbl tr{border-bottom:1px solid rgba(122,143,168,.05);cursor:pointer;transition:background .12s}
+.cmd-tbl tr:hover{background:var(--gg)}
+.cmd-tbl tr:last-child{border-bottom:none}
+.cmd-tbl td{padding:8px 14px;vertical-align:middle}
+.cmd-tbl .cc{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--gold);white-space:nowrap;padding-right:10px}
+.cmd-tbl .cd{font-size:10px;color:var(--textd)}
+.cmd-tbl .ca{color:var(--gold);opacity:0;transition:opacity .12s}
+.cmd-tbl tr:hover .ca{opacity:1}
+
+/* MODAL */
+.ovl{position:fixed;inset:0;z-index:5000;background:rgba(2,3,6,.93);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+.ovl.open{display:flex}
+.modal{width:100%;max-width:800px;max-height:90vh;overflow-y:auto;background:linear-gradient(160deg,var(--bg2),var(--bg4));border:1px solid var(--border);box-shadow:0 50px 150px rgba(0,0,0,.85);position:relative}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold3),var(--gold),transparent)}
+.mhdr{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--border2);position:sticky;top:0;background:linear-gradient(160deg,var(--bg2),var(--bg4));z-index:1}
+.mttl{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--gold2)}
+.mx{width:30px;height:30px;border:1px solid var(--border2);background:transparent;color:var(--dim);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.mx:hover{border-color:var(--red);color:var(--red)}
+.mbody{padding:20px}
+.ai-out{font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.9;color:var(--text)}
+.ai-out .sh{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;color:var(--gold2);letter-spacing:3px;text-transform:uppercase;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border2)}
+.ai-out .bl{padding:3px 0 3px 13px;border-left:2px solid rgba(200,162,67,.3);margin:3px 0}
+.ai-out .sl{color:var(--blue);padding:3px 0}
+.ldr{display:flex;align-items:center;gap:14px;padding:16px 0;color:var(--textd);font-family:'JetBrains Mono',monospace;font-size:11px}
+.lddots{display:flex;gap:5px}
+.lddots span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:ld 1.3s ease-in-out infinite}
+.lddots span:nth-child(2){animation-delay:.15s}.lddots span:nth-child(3){animation-delay:.3s}
+@keyframes ld{0%,80%,100%{opacity:.15;transform:scale(.7)}40%{opacity:1;transform:scale(1)}}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;z-index:9000;background:rgba(8,3,3,.97);border:1px solid rgba(232,72,72,.4);padding:12px 16px;max-width:380px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--red);line-height:1.6;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast-ttl{font-size:8px;color:rgba(232,72,72,.5);letter-spacing:3px;margin-bottom:4px}
+
+.foot{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--border2);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:1px}
+
+@media(max-width:1100px){.layout{grid-template-columns:1fr 1fr}.right{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.right{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.bottom{grid-template-columns:1fr}.hdr-mid{display:none}}
+</style>
+</head>
+<body>
+<div class="gbg"></div>
+
+<!-- SETUP -->
+<div id="setup">
+  <div class="setup-emblem">SW</div>
+  <div class="setup-name">SMITH WEALTH</div>
+  <div class="setup-tag">INSTITUTIONAL AI TERMINAL · STANDALONE EDITION</div>
+  <div class="setup-box">
+    <div class="setup-h">Connect Your Free AI Engine</div>
+    <div class="setup-p">This terminal runs completely standalone — live market data streams automatically. For AI analysis (reports, signals, theses) you need a <strong style="color:var(--gold2)">free Groq API key</strong>. No credit card. Takes 60 seconds.</div>
+    <div class="setup-steps">
+      <div class="step">
+        <div class="step-n active">1</div>
+        <div>
+          <div class="step-title">Get your free Groq API key</div>
+          <div class="step-desc">Go to <a href="https://console.groq.com" target="_blank">console.groq.com</a> → Sign up free → Dashboard → API Keys → Create key. Copy it (starts with <code>gsk_</code>). No credit card required.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <div class="step-title">Paste it below and launch</div>
+          <div class="step-desc">Your key is saved in your browser only (localStorage). It's never sent anywhere except Groq's servers for AI requests. You only do this once.</div>
+        </div>
+      </div>
+    </div>
+    <div class="inp-row">
+      <input class="key-inp" id="key-inp" type="password" placeholder="gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+      <button class="connect-btn" onclick="connectGroq()">LAUNCH →</button>
+    </div>
+    <div class="setup-err" id="setup-err"></div>
+    <div class="setup-note"><span>ℹ</span> Groq is free — uses Llama 3.3 70B (one of the most capable open models). Generous daily limits. Fast responses. You can also <span style="color:var(--gold);cursor:pointer;text-decoration:underline" onclick="launchWithoutAI()">launch without AI</span> — live market data still streams fully.</div>
+  </div>
+</div>
+
+<!-- BOOT -->
+<div id="boot">
+  <div class="boot-logo">SMITH WEALTH</div>
+  <div class="boot-sub">INSTITUTIONAL AI TERMINAL · SELF-SUFFICIENT MODE</div>
+  <div class="boot-log" id="boot-log"></div>
+  <div class="boot-bar"><div class="boot-fill" id="boot-fill"></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><div class="toast-ttl">NOTICE</div><div id="toast-body"></div></div>
+
+<!-- MODAL -->
+<div class="ovl" id="ovl" onclick="ovlClick(event)">
+  <div class="modal">
+    <div class="mhdr"><div class="mttl" id="mttl">Report</div><button class="mx" onclick="closeModal()">✕</button></div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<div class="w">
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="brand"><div class="bmark">SW</div><div><div class="bname">SMITH WEALTH</div><div class="bsub">Institutional AI Terminal · Standalone</div></div></div>
+    <div class="hdr-mid">
+      <div class="hm" onclick="exec('SWM TICKER SPY FULL ANALYSIS')"><div class="hm-k">S&amp;P 500</div><div class="hm-v" id="h-spy">—</div></div>
+      <div class="hm" onclick="exec('SWM TICKER NVDA FULL ANALYSIS')"><div class="hm-k">NVDA</div><div class="hm-v" id="h-nvda">—</div></div>
+      <div class="hm" onclick="exec('SWM TICKER BTC FULL ANALYSIS')"><div class="hm-k">BTC</div><div class="hm-v" id="h-btc">—</div></div>
+      <div class="hm"><div class="hm-k">VIX</div><div class="hm-v" id="h-vix">—</div></div>
+      <div class="hm"><div class="hm-k">10Y</div><div class="hm-v" id="h-10y">—</div></div>
+    </div>
+    <div class="hdr-r">
+      <div class="pill ai">GROQ AI</div>
+      <div class="pill disc" id="feed-pill">CONNECTING</div>
+      <div class="hclock" id="clk">--:--:--</div>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="tkband"><div class="tktrack" id="tktrack"></div></div>
+
+  <!-- ALERT -->
+  <div class="alert-bar"><div class="alert-lbl">▶ INTEL</div><div class="alert-msg" id="alert-msg">Initializing market intelligence...</div></div>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- LEFT -->
+    <div class="left">
+      <div class="panel">
+        <div class="ph"><div class="ptitle">Live Watchlist</div><div class="pbadge" id="wl-badge">CONNECTING</div></div>
+        <div id="wlist"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="ptitle">Top Opportunities</div><div class="pbadge">HOVER → WHY?</div></div>
+        <div id="rklist"></div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="center">
+      <div class="panel" style="padding:12px">
+        <div class="ph" style="padding:0 0 9px;border-bottom:1px solid var(--border2);margin-bottom:9px"><div class="ptitle">Live Market</div><div class="pbadge">CLICK TILE → AI ANALYSIS</div></div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="console-wrap">
+        <div class="con-hdr">
+          <div class="con-title">AI Command Terminal</div>
+          <div class="con-meta"><span class="pill ai" id="ai-pill">GROQ READY</span><span class="pill disc" id="con-st" style="font-size:7px">STANDBY</span></div>
+        </div>
+        <div class="con-out" id="con-out">
+          <span class="g">▶ SMITH WEALTH MANAGEMENT AI TERMINAL v5.0 — STANDALONE MODE</span><br>
+          <span class="a">▶ AI powered by Groq (Llama 3.3 70B) — runs fully offline from claude.ai</span><br>
+          <span class="b">▶ Live data: Coinbase WebSocket (crypto) + Yahoo Finance (equities, 60s)</span><br>
+          <span class="p">▶ Click any element, command, or ranking to generate live AI analysis</span><br>
+          <span style="opacity:.35">▶ Type any command below and press Execute or Enter</span>
+        </div>
+        <div class="in-row">
+          <span class="prmpt">SWM ›</span>
+          <input class="cmdin" id="cmdin" type="text" placeholder="e.g.  SWM TICKER NVDA FULL ANALYSIS" autocomplete="off" spellcheck="false">
+          <button class="runbtn" id="runbtn" onclick="execInput()">EXECUTE ▶</button>
+        </div>
+        <div class="qrow">
+          <span class="qbtn" onclick="exec('SWM TOP INVESTMENTS TODAY')">Top Investments</span>
+          <span class="qbtn" onclick="exec('SWM MACRO OUTLOOK NEXT 3 MONTHS')">Macro Outlook</span>
+          <span class="qbtn" onclick="exec('SWM CRYPTO DASHBOARD')">Crypto Dashboard</span>
+          <span class="qbtn" onclick="exec('SWM COMPARE NVDA vs AMD')">NVDA vs AMD</span>
+          <span class="qbtn" onclick="exec('SWM SECTOR ROTATION')">Sector Rotation</span>
+          <span class="qbtn" onclick="exec('SWM PORTFOLIO OPTIMIZER $100K MODERATE')">Portfolio Optimizer</span>
+          <span class="qbtn" onclick="exec('SWM EARNINGS CALENDAR')">Earnings Calendar</span>
+          <span class="qbtn" onclick="exec('SWM RISK REPORT SPY NVDA BTC')">Risk Report</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <div class="sigcard" onclick="openWhy('NVDA')">
+        <div class="sc-tk">NVDA <span class="sc-lp" id="sc-nvda">loading...</span></div>
+        <div class="sc-r"><span class="sc-k">SIGNAL</span><span class="sc-v buy">BUY</span></div>
+        <div class="sc-r"><span class="sc-k">TARGET</span><span class="sc-v g">$240</span></div>
+        <div class="sc-r"><span class="sc-k">STOP LOSS</span><span class="sc-v r">$160</span></div>
+        <div class="sc-r"><span class="sc-k">R/R</span><span class="sc-v">3.1×</span></div>
+        <div class="sc-r"><span class="sc-k">POSITION</span><span class="sc-v a">4–6% AUM</span></div>
+        <div class="sc-r"><span class="sc-k">HORIZON</span><span class="sc-v">3–6 Months</span></div>
+        <div class="conf">
+          <div class="conf-top"><span>Confidence</span><span>78%</span></div>
+          <div class="conf-track"><div class="conf-fill"></div></div>
+        </div>
+        <div style="margin-top:10px;font-size:9.5px;color:var(--textd);line-height:1.7;font-family:'JetBrains Mono',monospace">
+          <span style="color:var(--green)">BULL:</span> Blackwell ramp · AI capex cycle · Meta+MSFT GPU deals<br>
+          <span style="color:var(--red)">RISK:</span> Earnings binary · AMD competition · Valuation
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="ptitle">Core Capabilities</div><div class="pbadge">CLICK → BRIEFING</div></div>
+        <div class="cap-row" onclick="capModal('Market Data Analysis','Provide a full institutional briefing on real-time market data analysis: price action signal generation, volume profile interpretation, options flow analysis (unusual activity, put/call ratios, gamma exposure, dark pool), insider trading signal detection, 13F institutional tracking, EPS/revenue beat probability models, economic indicator impacts (CPI, Fed rates, GDP, unemployment), crypto/FX correlation matrices, and sector rotation algorithms. Include specific signal thresholds and numeric triggers.')">
+          <div class="cap-n">1</div><div style="flex:1"><div class="cap-t">Real-Time Market Data Analysis</div><div class="cap-d">Price action · Volume · Options flow · 13F tracking · Correlations</div></div><div class="cap-go">→</div>
+        </div>
+        <div class="cap-row" onclick="capModal('Signal Engine','Explain the complete buy/sell signal engine: multi-timeframe momentum weighting, trend confirmation, fundamental screening, earnings catalyst probability scoring, macro regime classification, and how VIX, yield curve, credit spreads, and liquidity modify the 0-100 confidence score. Describe what thresholds produce BUY vs HOLD vs SELL vs SHORT with examples.')">
+          <div class="cap-n">2</div><div style="flex:1"><div class="cap-t">Buy / Sell Signal Engine</div><div class="cap-d">0-100 confidence scoring · Macro regime · Multi-timeframe</div></div><div class="cap-go">→</div>
+        </div>
+        <div class="cap-row" onclick="capModal('Portfolio Optimization','Describe CIO-grade portfolio construction: Kelly criterion for position sizing, risk parity weighting, maximum Sharpe optimization, sector correlation matrix, max drawdown constraints, tail risk hedging using VIX calls, put spreads, inverse ETFs, and rebalancing trigger rules. Include concrete allocation examples for conservative, moderate, and aggressive profiles.')">
+          <div class="cap-n">3</div><div style="flex:1"><div class="cap-t">Portfolio Optimization Framework</div><div class="cap-d">Kelly criterion · Risk parity · Max Sharpe · Tail risk hedging</div></div><div class="cap-go">→</div>
+        </div>
+        <div class="cap-row" onclick="capModal('Ranking Methodology','Explain how Top 10 opportunities are identified and ranked 0-100: risk-adjusted return scoring (Sharpe/Sortino), macro alignment, smart money flows (13F delta, ETF flows, dark pool, options positioning), catalyst weighting (earnings, Fed, CPI), and cross-asset normalization. Explain tie-breaking rules.')">
+          <div class="cap-n">4</div><div style="flex:1"><div class="cap-t">Ranking & Scoring Methodology</div><div class="cap-d">Smart money · Catalyst weighting · Cross-asset normalized scoring</div></div><div class="cap-go">→</div>
+        </div>
+        <div class="cap-row" onclick="capModal('Research Architecture','Describe how institutional research reports are built: bull/bear/base case probability weighting, scenario analysis across macro regimes, 6M/12M price target derivation (DCF + EV/EBITDA peer comps + technical confluence), earnings model construction, and how each section connects into a final investment recommendation with specific risk/reward parameters.')">
+          <div class="cap-n">5</div><div style="flex:1"><div class="cap-t">Research Report Architecture</div><div class="cap-d">DCF · Peer comps · Bull/Bear/Base · Scenario analysis</div></div><div class="cap-go">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom">
+    <div class="panel">
+      <div class="ph"><div class="ptitle">Command Reference</div><div class="pbadge">CLICK ANY ROW</div></div>
+      <table class="cmd-tbl">
+        <tr onclick="exec('SWM TICKER NVDA FULL ANALYSIS')"><td class="cc">SWM TICKER [SYM] FULL ANALYSIS</td><td class="cd">Hedge fund research report</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM TOP INVESTMENTS TODAY')"><td class="cc">SWM TOP INVESTMENTS TODAY</td><td class="cd">Daily ranked opportunity list</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM BUY SIGNALS IN TECH')"><td class="cc">SWM BUY SIGNALS IN [SECTOR]</td><td class="cd">Sector-specific signals</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM PORTFOLIO OPTIMIZER $100K MODERATE RISK')"><td class="cc">SWM PORTFOLIO OPTIMIZER $[AMT]</td><td class="cd">CIO allocation model</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM MACRO OUTLOOK NEXT 3 MONTHS')"><td class="cc">SWM MACRO OUTLOOK [PERIOD]</td><td class="cd">Institutional macro forecast</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM COMPARE NVDA vs AMD')"><td class="cc">SWM COMPARE [T1] vs [T2]</td><td class="cd">Relative value analysis</td><td><span class="ca">▶</span></td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="ph"><div class="ptitle">Command Reference (cont.)</div><div class="pbadge">CLICK ANY ROW</div></div>
+      <table class="cmd-tbl">
+        <tr onclick="exec('SWM RISK REPORT SPY QQQ NVDA BTC')"><td class="cc">SWM RISK REPORT [PORTFOLIO]</td><td class="cd">Drawdown &amp; tail risk</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM CRYPTO DASHBOARD')"><td class="cc">SWM CRYPTO DASHBOARD</td><td class="cd">Digital asset view</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM EARNINGS CALENDAR')"><td class="cc">SWM EARNINGS CALENDAR</td><td class="cd">Next 30-day catalyst map</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM SECTOR ROTATION')"><td class="cc">SWM SECTOR ROTATION</td><td class="cd">Smart money flow analysis</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM BUY SIGNALS IN CRYPTO')"><td class="cc">SWM BUY SIGNALS IN CRYPTO</td><td class="cd">Digital asset opportunities</td><td><span class="ca">▶</span></td></tr>
+        <tr onclick="exec('SWM MACRO SENTIMENT CHECK')"><td class="cc">SWM MACRO SENTIMENT CHECK</td><td class="cd">Fear/greed, flows, positioning</td><td><span class="ca">▶</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>SMITH WEALTH MANAGEMENT AI TERMINAL © 2026 — STANDALONE EDITION</span>
+    <span>GROQ LLAMA 3.3 70B · COINBASE WS · YAHOO FINANCE · ZERO CONFIG</span>
+    <span id="ftime">--</span>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════════════
+// CONFIG & STATE
+// ═══════════════════════════════════════════════════
+const GROQ_URL   = 'https://api.groq.com/openai/v1/chat/completions';
+const GROQ_MODEL = 'llama-3.3-70b-versatile';
+
+let GROQ_KEY = localStorage.getItem('swm_groq_key') || '';
+let AI_ENABLED = false;
+
+const S = { prices:{}, prev:{}, busy:false, ws:null };
+
+const SEEDS = {
+  BTC:67341, ETH:2019, SOL:85.41, XRP:1.49, DOGE:0.162, AVAX:18.7,
+  SPY:681.78, QQQ:609.15, NVDA:190.07, AAPL:265.35, MSFT:399.83,
+  META:643.67, AMZN:204.98, TSLA:411.22, AMD:200.12, GOOG:303.94,
+  GLD:272.80, TLT:88.20, VIX:19.62, '10Y':4.052,
+};
+Object.entries(SEEDS).forEach(([k,v])=>{ S.prices[k]=v; S.prev[k]=v; });
+
+const CRYPTO_MAP = {
+  'BTC-USD':'BTC','ETH-USD':'ETH','SOL-USD':'SOL',
+  'XRP-USD':'XRP','DOGE-USD':'DOGE','AVAX-USD':'AVAX',
+};
+const EQ_SYMS = ['SPY','QQQ','NVDA','AAPL','MSFT','META','AMZN','TSLA','AMD','GOOG','GLD','TLT'];
+
+const WATCHLIST_SYMS = ['SPY','QQQ','NVDA','AAPL','MSFT','META','BTC','ETH','SOL','GLD'];
+const TILES_CFG = [
+  {sym:'SPY',lbl:'S&P 500'},{sym:'NVDA',lbl:'NVIDIA'},
+  {sym:'BTC',lbl:'Bitcoin'},{sym:'ETH',lbl:'Ethereum'},
+  {sym:'META',lbl:'Meta'},{sym:'SOL',lbl:'Solana'},
+];
+const RANKS = [
+  {n:'1',c:'g1',sym:'NVDA',sc:93,sig:'BUY', col:'var(--green)',bar:'g',ctx:'NVDA: Blackwell GPU ramp, ~90% AI chip share, Meta+MSFT GPU deals. Rubin 2026-27 pipeline. AI capex supercycle intact.'},
+  {n:'2',c:'g2',sym:'META',sc:88,sig:'BUY', col:'var(--green)',bar:'g',ctx:'META: AI ad targeting 20%+ revenue growth. Llama monetizing. FCF ~4.5%. Aggressive buybacks. ~28x P/E reasonable.'},
+  {n:'3',c:'g3',sym:'MSFT',sc:83,sig:'BUY', col:'var(--green)',bar:'g',ctx:'MSFT: Azure reaccelerating AI workloads. Copilot ARPU. $80B+ CAPEX 2026. Pristine balance sheet.'},
+  {n:'4',c:'' ,sym:'GLD', sc:81,sig:'HOLD',col:'var(--amber)',bar:'a',ctx:'GLD: Gold near ATH. Central bank buying record pace. Geopolitical premium. Rate uncertainty at ATH limits conviction.'},
+  {n:'5',c:'' ,sym:'AMZN',sc:79,sig:'BUY', col:'var(--green)',bar:'g',ctx:'AMZN: AWS reaccelerating AI inference. Ads 25%+ YoY. $200B CAPEX 2026. Retail margin expansion.'},
+  {n:'6',c:'' ,sym:'GOOG',sc:74,sig:'HOLD',col:'var(--amber)',bar:'a',ctx:'GOOG: Cheapest Mag7 ~22x P/E. $175B+ CAPEX. GCP growing. DOJ overhang. AI Overviews click-through risk.'},
+  {n:'7',c:'' ,sym:'BTC', sc:62,sig:'HOLD',col:'var(--amber)',bar:'a',ctx:'BTC: Post-halving stalled. Consolidating. RSI near oversold. ETF flows mixed. Watch key support.'},
+  {n:'8',c:'' ,sym:'ETH', sc:55,sig:'HOLD',col:'var(--amber)',bar:'a',ctx:'ETH: Below EMA levels. RSI near oversold. BTC dominance >55% headwind. Key support critical.'},
+  {n:'9',c:'' ,sym:'TSLA',sc:38,sig:'SHORT',col:'var(--red)',bar:'r',ctx:'TSLA: EV share declining vs BYD. Margins ~16% from 26% peak. Brand damage. 80x+ P/E vs slowing growth.'},
+  {n:'10',c:'',sym:'TLT', sc:33,sig:'SHORT',col:'var(--red)',bar:'r',ctx:'TLT: $2T+ deficit bond supply. Fed rate cut uncertain. Duration ~16yr sensitivity. Term premium repricing.'},
+];
+
+// ═══════════════════════════════════════════════════
+// SETUP / LAUNCH
+// ═══════════════════════════════════════════════════
+async function connectGroq() {
+  const key = document.getElementById('key-inp').value.trim();
+  const errEl = document.getElementById('setup-err');
+  errEl.textContent = '';
+  if (!key.startsWith('gsk_')) {
+    errEl.textContent = '▸ Key must start with gsk_ — check console.groq.com/keys';
+    return;
+  }
+  errEl.textContent = 'Testing connection...';
+  // quick test call
+  try {
+    const r = await fetch(GROQ_URL, {
+      method:'POST',
+      headers:{'content-type':'application/json','Authorization':'Bearer '+key},
+      body: JSON.stringify({model:GROQ_MODEL,max_tokens:10,messages:[{role:'user',content:'Hi'}]})
+    });
+    if (!r.ok) {
+      const e = await r.json().catch(()=>({}));
+      errEl.textContent = '▸ '+(e.error?.message||'Invalid key. Try again.');
+      return;
+    }
+    localStorage.setItem('swm_groq_key', key);
+    GROQ_KEY = key;
+    AI_ENABLED = true;
+    errEl.textContent = '';
+    launchTerminal();
+  } catch(e) {
+    errEl.textContent = '▸ Connection failed: '+e.message;
+  }
+}
+
+function launchWithoutAI() {
+  AI_ENABLED = false;
+  launchTerminal();
+}
+
+function launchTerminal() {
+  document.getElementById('setup').style.opacity = '0';
+  document.getElementById('setup').style.transition = 'opacity .5s';
+  setTimeout(()=>{ document.getElementById('setup').style.display='none'; runBoot(); },500);
+}
+
+// auto-launch if key already stored
+window.addEventListener('load', () => {
+  if (GROQ_KEY) {
+    AI_ENABLED = true;
+    document.getElementById('key-inp').value = GROQ_KEY;
+    launchTerminal();
+  }
+});
+
+// ═══════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════
+const BOOT_LINES = [
+  {ms:80,  c:'',  t:'▶ Initializing Smith Wealth AI Terminal v5.0...'},
+  {ms:450, c:'b', t:'▶ Loading institutional intelligence modules...'},
+  {ms:850, c:'g', t:'▶ Groq AI (Llama 3.3 70B) — '+(GROQ_KEY?'CONNECTED':'SKIPPED — data-only mode')},
+  {ms:1150,c:'a', t:'▶ Opening Coinbase WebSocket for live crypto prices...'},
+  {ms:1500,c:'a', t:'▶ Activating Yahoo Finance equity polling (60s cycle)...'},
+  {ms:1900,c:'b', t:'▶ Seeding 20-instrument price database...'},
+  {ms:2200,c:'b', t:'▶ Rendering watchlist, rankings, market tiles...'},
+  {ms:2600,c:'g', t:'▶ All systems nominal. Terminal is self-sufficient. ◼'},
+];
+
+function runBoot() {
+  buildUI();
+  const logEl = document.getElementById('boot-log');
+  const fillEl = document.getElementById('boot-fill');
+  BOOT_LINES.forEach((l,i)=>{
+    setTimeout(()=>{
+      const span = document.createElement('span');
+      span.className = 'bline'+(l.c?' '+l.c:'');
+      span.textContent = l.t;
+      logEl.appendChild(span); logEl.appendChild(document.createElement('br'));
+      requestAnimationFrame(()=>span.classList.add('show'));
+      fillEl.style.width = ((i+1)/BOOT_LINES.length*100)+'%';
+    }, l.ms);
+  });
+  setTimeout(()=>{
+    const b = document.getElementById('boot');
+    b.style.opacity='0';
+    setTimeout(()=>b.style.display='none',750);
+    startFeeds();
+  }, 3200);
+}
+
+// ═══════════════════════════════════════════════════
+// FORMAT
+// ═══════════════════════════════════════════════════
+function fmt(sym, p) {
+  if (p == null) return '—';
+  p = parseFloat(p);
+  if (isNaN(p)||p<=0) return '—';
+  if (sym==='BTC') return '$'+Math.round(p).toLocaleString();
+  if (sym==='ETH') return '$'+p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if (['SOL','AVAX'].includes(sym)) return '$'+p.toFixed(2);
+  if (['XRP','DOGE'].includes(sym)) return '$'+p.toFixed(4);
+  if (sym==='10Y') return p.toFixed(3)+'%';
+  if (sym==='VIX') return p.toFixed(2);
+  return '$'+p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+// ═══════════════════════════════════════════════════
+// UPDATE PRICE → propagate to all UI
+// ═══════════════════════════════════════════════════
+function upx(sym, p) {
+  p = parseFloat(p);
+  if (isNaN(p)||p<=0) return;
+  S.prev[sym] = S.prices[sym]||p;
+  S.prices[sym] = p;
+  const up = p >= S.prev[sym];
+  const fmtd = fmt(sym, p);
+  const pct = S.prev[sym]&&S.prev[sym]!==p ? (p-S.prev[sym])/S.prev[sym]*100 : null;
+
+  // ticker
+  document.querySelectorAll('.tkpx-'+sym).forEach(el=>{el.textContent=fmtd;el.style.color=up?'var(--green)':'var(--red)';setTimeout(()=>el.style.color='',600);});
+  document.querySelectorAll('.tkdot-'+sym).forEach(el=>el.classList.add('on'));
+  document.querySelectorAll('.tkch-'+sym).forEach(el=>{
+    if(pct!=null){el.textContent=(up?'▲ ':'▼ ')+Math.abs(pct).toFixed(2)+'%';el.className='tkch '+(up?'u':'d');}
+  });
+
+  // header
+  const hmap={SPY:'h-spy',NVDA:'h-nvda',BTC:'h-btc',VIX:'h-vix','10Y':'h-10y'};
+  if(hmap[sym]){const e=document.getElementById(hmap[sym]);if(e){e.textContent=fmtd;e.classList.remove('fg','fr');void e.offsetWidth;e.classList.add(up?'fg':'fr');}}
+
+  // watchlist
+  const we=document.getElementById('wlpx-'+sym), wc=document.getElementById('wlch-'+sym), wb=document.getElementById('wlbar-'+sym);
+  if(we){we.textContent=fmtd;we.style.color=up?'var(--green)':'var(--red)';setTimeout(()=>we.style.color='',600);}
+  if(wc&&pct!=null){wc.textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';wc.className='wl-chg '+(up?'u':'d');}
+  if(wb&&pct!=null){wb.style.width=Math.min(Math.abs(pct)*5,100)+'%';wb.className='wl-bar '+(pct>=0?'g':'r');}
+
+  // tiles
+  const tp=document.getElementById('tpx-'+sym), tc=document.getElementById('tch-'+sym);
+  if(tp){tp.textContent=fmtd;tp.style.color=up?'var(--green)':'var(--red)';setTimeout(()=>tp.style.color='',600);}
+  if(tc&&pct!=null){tc.textContent=(up?'▲ ':'▼ ')+Math.abs(pct).toFixed(2)+'%';tc.className='tile-ch '+(up?'u':'d');}
+
+  // rankings
+  const rp=document.getElementById('rkpx-'+sym);
+  if(rp) rp.textContent=fmtd;
+
+  // signal card
+  if(sym==='NVDA'){const e=document.getElementById('sc-nvda');if(e) e.textContent=fmtd+(up?' ▲':' ▼');}
+
+  // significant move alert (>1%)
+  if(pct!=null&&Math.abs(pct)>1){
+    const now=Date.now(); const key='alert_'+sym;
+    if(!S[key]||now-S[key]>90000){
+      S[key]=now;
+      qAlert(`${up?'▲':'▼'} ${sym} moved ${pct.toFixed(2)}% to ${fmtd} — significant price action`);
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// ALERT ROTATOR
+// ═══════════════════════════════════════════════════
+const STATIC_ALERTS = [
+  'Live crypto streaming via Coinbase WebSocket — BTC, ETH, SOL, XRP, DOGE, AVAX',
+  'Equity prices refresh every 60 seconds via Yahoo Finance feed',
+  'Click any tile, watchlist item, or ranking for instant AI analysis',
+  'All AI analyses auto-inject the latest live prices into every query',
+  'Autonomous alert engine monitoring for significant price movements',
+  AI_ENABLED ? 'AI engine: Groq Llama 3.3 70B — 14,400 free requests/day' : 'Launch with a Groq API key to enable full AI intelligence',
+];
+const alertQueue = [];
+let alertIdx = 0;
+
+function qAlert(msg) { alertQueue.push(msg); }
+
+setInterval(()=>{
+  const el=document.getElementById('alert-msg');
+  if(!el) return;
+  const msg = alertQueue.length ? alertQueue.shift() : STATIC_ALERTS[alertIdx++%STATIC_ALERTS.length];
+  el.style.opacity='0';
+  setTimeout(()=>{el.textContent=msg;el.style.opacity='1';el.style.transition='opacity .5s';},300);
+},5000);
+
+// ═══════════════════════════════════════════════════
+// CLOCK
+// ═══════════════════════════════════════════════════
+setInterval(()=>{
+  const t=new Date().toLocaleTimeString('en-US',{hour12:false});
+  const e1=document.getElementById('clk'),e2=document.getElementById('ftime');
+  if(e1)e1.textContent=t;
+  if(e2)e2.textContent='SESSION '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+t;
+},1000);
+
+// ═══════════════════════════════════════════════════
+// BUILD UI
+// ═══════════════════════════════════════════════════
+function buildUI() {
+  buildTicker();
+  buildWatchlist();
+  buildRankings();
+  buildTiles();
+  // seed display
+  Object.entries(SEEDS).forEach(([sym,p])=>upx(sym,p));
+  // signal card
+  const sc=document.getElementById('sc-nvda');
+  if(sc) sc.textContent=fmt('NVDA',SEEDS.NVDA);
+  // ai pill
+  if(!AI_ENABLED){
+    const ap=document.getElementById('ai-pill');
+    if(ap){ap.textContent='NO AI';ap.className='pill disc';}
+  }
+}
+
+function buildTicker() {
+  const syms=['SPY','QQQ','NVDA','AAPL','MSFT','META','AMZN','TSLA','AMD','GOOG','BTC','ETH','SOL','XRP','GLD','VIX','10Y'];
+  const items=[...syms,...syms].map(sym=>
+    `<span class="tki">
+      <span class="tksym">${sym}</span>
+      <span class="tkpx tkpx-${sym}">${fmt(sym,S.prices[sym])}</span>
+      <span class="tkch u tkch-${sym}">—</span>
+      <span class="tkdot tkdot-${sym}"></span>
+    </span>`).join('');
+  document.getElementById('tktrack').innerHTML=items;
+}
+
+function buildWatchlist() {
+  document.getElementById('wlist').innerHTML=WATCHLIST_SYMS.map(sym=>
+    `<div class="wl-row" onclick="exec('SWM TICKER ${sym} FULL ANALYSIS')">
+      <div class="wl-sym">${sym}</div>
+      <div class="wl-bar-w"><div class="wl-bar g" id="wlbar-${sym}" style="width:20%"></div></div>
+      <div class="wl-px" id="wlpx-${sym}">${fmt(sym,S.prices[sym])}</div>
+      <div class="wl-chg u" id="wlch-${sym}">—</div>
+    </div>`).join('');
+}
+
+function buildRankings() {
+  document.getElementById('rklist').innerHTML=RANKS.map(r=>
+    `<div class="rk-row" onclick="openWhy('${r.sym}')">
+      <div class="rk-n ${r.c}">${r.n}</div>
+      <div class="rk-sym">${r.sym}</div>
+      <div class="rk-px" id="rkpx-${r.sym}">${fmt(r.sym,S.prices[r.sym])}</div>
+      <div class="rk-bar-w"><div class="rk-bar ${r.bar}" style="width:${r.sc}%"></div></div>
+      <div class="rk-sc" style="color:${r.col}">${r.sc}</div>
+      <div class="rk-sig ${r.sig.toLowerCase()}">${r.sig}</div>
+      <button class="whybtn" onclick="event.stopPropagation();openWhy('${r.sym}')">WHY?</button>
+    </div>`).join('');
+}
+
+function buildTiles() {
+  document.getElementById('tiles').innerHTML=TILES_CFG.map(t=>
+    `<div class="tile" onclick="exec('SWM TICKER ${t.sym} FULL ANALYSIS')">
+      <div class="tile-sym"><span class="ldot"></span>${t.sym} <span style="color:var(--dim);font-size:7.5px;letter-spacing:0">${t.lbl}</span></div>
+      <div class="tile-px" id="tpx-${t.sym}">${fmt(t.sym,S.prices[t.sym])}</div>
+      <div class="tile-ch u" id="tch-${t.sym}">streaming...</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// DATA FEEDS
+// ═══════════════════════════════════════════════════
+function startFeeds() {
+  connectCoinbase();
+  startEquityPoll();
+  if(AI_ENABLED) scheduleAutoAnalysis();
+}
+
+function connectCoinbase() {
+  const badge=document.getElementById('feed-pill');
+  if(badge){badge.textContent='CONNECTING';badge.className='pill conn';}
+  try {
+    const ws = new WebSocket('wss://advanced-trade-ws.coinbase.com');
+    S.ws = ws;
+    ws.onopen=()=>{
+      badge&&(badge.textContent='LIVE',badge.className='pill live');
+      document.getElementById('wl-badge').textContent='● LIVE';
+      ws.send(JSON.stringify({type:'subscribe',product_ids:Object.keys(CRYPTO_MAP),channel:'ticker'}));
+      logTerm('<span class="g">▶ Coinbase WebSocket connected — crypto streaming live.</span>');
+      qAlert('Coinbase WS live — BTC, ETH, SOL, XRP, DOGE, AVAX streaming');
+      setInterval(()=>{if(ws.readyState===1)ws.send(JSON.stringify({type:'subscribe',product_ids:['BTC-USD'],channel:'heartbeats'}));},28000);
+    };
+    ws.onmessage=e=>{
+      try{const m=JSON.parse(e.data);if(m.channel==='ticker'&&m.events)m.events.forEach(ev=>{if(ev.tickers)ev.tickers.forEach(t=>{const s=CRYPTO_MAP[t.product_id];if(s&&t.price)upx(s,t.price);});});}catch(_){}
+    };
+    ws.onerror=()=>{badge&&(badge.textContent='WS ERR',badge.className='pill disc');};
+    ws.onclose=()=>{badge&&(badge.textContent='RECONNECT',badge.className='pill conn');logTerm('<span class="a">▶ WS closed — reconnecting in 4s...</span>');setTimeout(connectCoinbase,4000);};
+  } catch(_) { setTimeout(connectCoinbase,6000); }
+}
+
+async function fetchEq(raw) {
+  const disp = raw==='^VIX'?'VIX':raw==='^TNX'?'10Y':raw;
+  const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(raw)}?interval=1m&range=1d`;
+  try {
+    const r=await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,{signal:AbortSignal.timeout(9000)});
+    const j=await r.json();
+    const d=JSON.parse(j.contents);
+    const cls=d?.chart?.result?.[0]?.indicators?.quote?.[0]?.close;
+    if(cls){const last=[...cls].reverse().find(v=>v!=null);if(last)upx(disp,last);}
+  }catch(_){}
+}
+
+async function pollEquities() {
+  const all=[...EQ_SYMS,'^VIX','^TNX'];
+  for(const s of all){await fetchEq(s);await new Promise(r=>setTimeout(r,350));}
+}
+
+function startEquityPoll() {
+  pollEquities();
+  setInterval(pollEquities,60000);
+  logTerm('<span class="a">▶ Equity polling started — Yahoo Finance, 60s refresh cycle.</span>');
+}
+
+// ═══════════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════════
+function openModal(title, html) {
+  document.getElementById('mttl').textContent=title;
+  document.getElementById('mbody').innerHTML=html;
+  document.getElementById('ovl').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('ovl').classList.remove('open');document.body.style.overflow='';}
+function ovlClick(e){if(e.target===document.getElementById('ovl'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function ldHtml(msg){return`<div class="ldr"><div class="lddots"><span></span><span></span><span></span></div><span>${msg}</span></div>`;}
+
+// ═══════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════
+function toast(msg){const t=document.getElementById('toast');document.getElementById('toast-body').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),8000);}
+
+// ═══════════════════════════════════════════════════
+// GROQ AI CALL
+// ═══════════════════════════════════════════════════
+function sysPrompt() {
+  const px=sym=>S.prices[sym]?fmt(sym,S.prices[sym]):'N/A';
+  return `You are Smith Wealth Management AI Terminal — elite institutional hedge fund intelligence.
+
+LIVE PRICES RIGHT NOW:
+SPY ${px('SPY')} | QQQ ${px('QQQ')} | NVDA ${px('NVDA')} | AAPL ${px('AAPL')} | MSFT ${px('MSFT')} | META ${px('META')} | AMZN ${px('AMZN')} | TSLA ${px('TSLA')} | AMD ${px('AMD')} | GOOG ${px('GOOG')}
+BTC ${px('BTC')} | ETH ${px('ETH')} | SOL ${px('SOL')} | XRP ${px('XRP')} | GLD ${px('GLD')} | VIX ${px('VIX')} | 10Y ${px('10Y')} | TLT ${px('TLT')}
+
+Date: ${new Date().toLocaleString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+
+FORMAT (Bloomberg terminal style):
+▸ SECTION TITLE — for major sections
+■ bullet point — for data items
+→ signal conclusion — for actionable calls
+Use BUY / HOLD / SELL / SHORT in caps. Always include specific numbers. Reference the live prices above.`;
+}
+
+async function callAI(prompt) {
+  if(!AI_ENABLED||!GROQ_KEY) throw new Error('No AI key. Launch with a Groq key to enable AI analysis.');
+  const r = await fetch(GROQ_URL, {
+    method:'POST',
+    headers:{'content-type':'application/json','Authorization':'Bearer '+GROQ_KEY},
+    body: JSON.stringify({
+      model: GROQ_MODEL,
+      max_tokens: 1100,
+      temperature: 0.4,
+      messages:[
+        {role:'system',content:sysPrompt()},
+        {role:'user',content:prompt}
+      ]
+    })
+  });
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error?.message||'HTTP '+r.status);}
+  const d=await r.json();
+  return d.choices[0].message.content;
+}
+
+function fmtAI(txt) {
+  return `<div class="ai-out">${txt
+    .replace(/▸ ?([^\n]+)/g,'<div class="sh">▸ $1</div>')
+    .replace(/■ ?([^\n]+)/g,'<div class="bl">■ $1</div>')
+    .replace(/→ ?([^\n]+)/g,'<div class="sl">→ $1</div>')
+    .replace(/\bBUY\b/g,'<span style="color:var(--green);font-weight:700">BUY</span>')
+    .replace(/\bSHORT\b/g,'<span style="color:var(--red);font-weight:700">SHORT</span>')
+    .replace(/\bSELL\b/g,'<span style="color:var(--red);font-weight:700">SELL</span>')
+    .replace(/\bHOLD\b/g,'<span style="color:var(--amber);font-weight:700">HOLD</span>')
+    .replace(/\n/g,'<br>')
+  }</div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// WHY MODAL
+// ═══════════════════════════════════════════════════
+async function openWhy(sym) {
+  const asset=RANKS.find(r=>r.sym===sym);
+  const livePx=S.prices[sym]?fmt(sym,S.prices[sym]):'N/A';
+  openModal(sym+' — Full Investment Thesis', ldHtml('Generating thesis for '+sym+' at '+livePx+'...'));
+  try {
+    const txt = await callAI(
+`Full institutional investment thesis for ${sym}. Live price: ${livePx}. Background: ${asset?.ctx||sym}.
+
+ALL sections required:
+▸ SIGNAL SUMMARY — rating, confidence %, horizon, price target from ${livePx}, stop loss, R/R, position size % AUM
+▸ BULL CASE — 3 evidence-backed reasons with specific data
+▸ BEAR CASE — 3 risks with quantified downside and probabilities
+▸ FUNDAMENTAL EVIDENCE — revenue growth, EPS trend, P/E vs sector, EV/EBITDA, FCF yield, margins. Compare 2 peers.
+▸ TECHNICAL ANALYSIS — trend, vs 20/50/200 MA, RSI, MACD, support/resistance
+▸ SMART MONEY SIGNALS — 13F changes, ETF flows, options unusual activity, HF positioning
+▸ MACRO ALIGNMENT — how VIX ${fmt('VIX',S.prices.VIX)}, 10Y ${fmt('10Y',S.prices['10Y'])}, dollar trend affect this
+▸ CATALYST CALENDAR — next 3 catalysts with dates, impact, probability
+▸ SCENARIO ANALYSIS — Bull 25%, Base 55%, Bear 20% price targets, 6-month horizon
+▸ RISK MANAGEMENT — stop rationale, hedge strategy, thesis invalidation triggers`);
+    document.getElementById('mbody').innerHTML=fmtAI(txt);
+  } catch(e) {
+    toast(e.message);
+    document.getElementById('mbody').innerHTML=noAIMsg(e.message);
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// CAP MODAL
+// ═══════════════════════════════════════════════════
+async function capModal(title, prompt) {
+  openModal(title, ldHtml('Loading intelligence briefing...'));
+  try {
+    const txt=await callAI(prompt);
+    document.getElementById('mbody').innerHTML=fmtAI(txt);
+  } catch(e) {
+    toast(e.message);
+    document.getElementById('mbody').innerHTML=noAIMsg(e.message);
+  }
+}
+
+function noAIMsg(err) {
+  return `<div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.8;color:var(--red)">
+    ▸ AI ERROR: ${err}<br><br>
+    <span style="color:var(--textd)">
+    ${!AI_ENABLED||!GROQ_KEY
+      ? '▸ No AI key connected. Close this and enter your Groq key at launch, or refresh the page.<br>▸ Get a free key at <a href="https://console.groq.com" target="_blank" style="color:var(--gold)">console.groq.com</a> (no credit card).'
+      : '▸ Groq API error. Check your key is valid at console.groq.com/keys<br>▸ Free tier: 14,400 requests/day. Rate limit: ~30 requests/minute.'}
+    </span>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// TERMINAL
+// ═══════════════════════════════════════════════════
+function logTerm(html) {
+  const el=document.getElementById('con-out');
+  if(!el)return;
+  el.innerHTML+='<br>'+html;
+  el.scrollTop=el.scrollHeight;
+}
+
+async function exec(cmd) {
+  document.getElementById('cmdin').value=cmd;
+  await execInput();
+}
+
+async function execInput() {
+  if(S.busy)return;
+  const inp=document.getElementById('cmdin');
+  const cmd=inp.value.trim();
+  if(!cmd)return;
+  S.busy=true;
+  const btn=document.getElementById('runbtn');
+  const st=document.getElementById('con-st');
+  btn.disabled=true;btn.textContent='RUNNING...';
+  if(st){st.textContent='PROCESSING';st.className='pill conn';}
+
+  const out=document.getElementById('con-out');
+  const ts=new Date().toLocaleTimeString('en-US',{hour12:false});
+  out.innerHTML+=`<br><span class="g">▶ [${ts}] ${cmd}</span>`;
+  out.innerHTML+=`<br><span class="a">▶ Injecting live prices → Groq AI...</span>`;
+  const bid='b'+Date.now();
+  out.innerHTML+=`<div class="aiblk" id="${bid}"><span style="opacity:.35">⟳ Generating analysis...</span></div>`;
+  out.scrollTop=out.scrollHeight;
+  inp.value='';
+
+  try {
+    const txt=await callAI(
+`Process this Smith Wealth terminal command with full institutional analysis:
+
+${cmd}
+
+Guidelines:
+— SWM TICKER [SYM]: signal (BUY/HOLD/SELL/SHORT), confidence %, target vs live price, stop, fundamentals with numbers, technicals, top 3 catalysts.
+— SWM CRYPTO DASHBOARD: cover BTC ${fmt('BTC',S.prices.BTC)}, ETH ${fmt('ETH',S.prices.ETH)}, SOL ${fmt('SOL',S.prices.SOL)}, XRP ${fmt('XRP',S.prices.XRP)} with individual signals.
+— SWM TOP INVESTMENTS: ranked list with live prices, explain why each ranks where it does.
+— SWM MACRO OUTLOOK: Fed policy, inflation, yield curve, dollar, sector implications.
+— SWM COMPARE: side-by-side with live prices, clear winner with quantified rationale.
+— SWM SECTOR ROTATION: where smart money is moving based on current price context.
+— SWM PORTFOLIO OPTIMIZER: specific %, position limits, sector weights, risk parameters.
+— SWM RISK REPORT: drawdown scenarios, correlation, tail risk, hedging ideas.
+— SWM EARNINGS CALENDAR: major earnings next 30 days with expected price impact.
+Be specific and institutional. Use live prices from system context.`);
+    document.getElementById(bid).innerHTML=txt.replace(/\n/g,'<br>');
+  } catch(e) {
+    toast(e.message);
+    document.getElementById(bid).innerHTML=`<span style="color:var(--red)">▸ ERROR: ${e.message}</span><br><span style="color:var(--textd);font-size:9.5px">▸ ${!GROQ_KEY?'No Groq key. Refresh to add one.':'Check your Groq key is valid.'}</span>`;
+  } finally {
+    S.busy=false;btn.disabled=false;btn.textContent='EXECUTE ▶';
+    if(st){st.textContent='READY';st.className='pill ai';}
+    out.scrollTop=out.scrollHeight;
+  }
+}
+
+document.getElementById('cmdin').addEventListener('keydown',e=>{if(e.key==='Enter')execInput();});
+
+// ═══════════════════════════════════════════════════
+// AUTONOMOUS ANALYSIS
+// ═══════════════════════════════════════════════════
+async function autoAnalysis() {
+  if(!AI_ENABLED||S.busy)return;
+  const picks=['NVDA','BTC','META','SPY','ETH'];
+  const sym=picks[Math.floor(Math.random()*picks.length)];
+  const px=S.prices[sym]?fmt(sym,S.prices[sym]):'N/A';
+  logTerm(`<span class="p">▶ [AUTO] Running autonomous ${sym} intelligence check at ${px}...</span>`);
+  try {
+    const txt=await callAI(`Autonomous market intelligence check on ${sym} at ${px}. Give exactly 3 sharp sentences: (1) current price action assessment at ${px}, (2) most critical catalyst or risk in next 2 weeks, (3) current signal status BUY/HOLD/SELL/SHORT with one specific reason. Be direct and data-specific.`);
+    logTerm(`<span class="p">▶ [AUTO] ${sym} @ ${px}:</span>`);
+    const el=document.getElementById('con-out');
+    el.innerHTML+=`<div class="aiblk">${txt.replace(/\n/g,'<br>')}</div>`;
+    el.scrollTop=el.scrollHeight;
+    qAlert(`[AUTO] ${sym}: ${txt.substring(0,90)}...`);
+  } catch(_){}
+}
+
+function scheduleAutoAnalysis() {
+  setTimeout(()=>{autoAnalysis();setInterval(autoAnalysis,10*60*1000);},60000);
+}
+</script>
+</body>
+</html>
